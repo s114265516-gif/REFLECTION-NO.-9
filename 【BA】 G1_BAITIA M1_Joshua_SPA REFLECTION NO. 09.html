@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflection No. 9 - Joshua N. Pinili</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+        
+        body {
+            background-attachment: fixed;
+            transition: background-color 0.5s ease, background-image 0.5s ease;
+        }
+
+        /* Light Mode Background */
+        body {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,95%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,90%,0.5) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,95%,0.3) 0, transparent 50%);
+        }
+
+        /* Dark Mode Background */
+        .dark body {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.5) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.3) 0, transparent 50%);
+        }
+        
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+
+        /* Light Mode Glass */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Dark Mode Glass */
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.5); }
+        .dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); }
+        .dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 dark:text-slate-200 antialiased selection:bg-indigo-500/30">
+    <div id="app" class="flex flex-col lg:flex-row h-screen overflow-hidden relative">
+        
+        <!-- Glassmorphic Sidebar -->
+        <nav class="w-full lg:w-[380px] glass-panel h-auto lg:h-full flex flex-col shrink-0 z-20 border-r border-slate-200 dark:border-white/5 overflow-y-auto relative">
+            
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle" class="absolute top-6 right-6 p-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm text-slate-600 dark:text-amber-400 z-30">
+                <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            </button>
+
+            <div class="p-8 flex flex-col items-center border-b border-slate-200 dark:border-white/5 relative">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+                
+                <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-indigo-400 to-purple-600 mb-6 shadow-2xl shadow-indigo-500/20">
+                    <div class="w-full h-full rounded-full bg-white dark:bg-slate-900 flex items-center justify-center border-2 border-slate-100 dark:border-transparent transition-colors duration-500">
+                        <span class="text-2xl font-bold text-slate-900 dark:text-white tracking-widest font-serif transition-colors duration-500">R<span class="text-indigo-500 dark:text-indigo-400">09</span></span>
+                    </div>
+                </div>
+                
+                <div class="text-center w-full">
+                    <h1 class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.3em] mb-3 transition-colors duration-500">Reflection Document</h1>
+                    <h2 class="text-xl font-light text-slate-900 dark:text-white tracking-wide mb-1 transition-colors duration-500">Joshua N. Pinili</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mb-4 transition-colors duration-500">114265516 &bull; ITBM - EMI</p>
+                    
+                    <div class="inline-flex flex-col items-center px-4 py-2 bg-slate-100 dark:bg-white/5 rounded-lg border border-slate-200 dark:border-white/5 transition-colors duration-500">
+                        <span class="text-xs text-slate-700 dark:text-slate-300 font-semibold uppercase tracking-wider transition-colors duration-500">Prof. Shihmin Lo</span>
+                        <span class="text-[10px] text-pink-500 dark:text-pink-400 font-bold uppercase tracking-widest mt-1 transition-colors duration-500">Bonus Assignment</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="nav-buttons" class="flex-1 overflow-y-auto p-4 space-y-2">
+                <!-- Navigation buttons dynamically injected here -->
+            </div>
+            
+            <div class="p-6 border-t border-slate-200 dark:border-white/5 transition-colors duration-500">
+                <div class="flex items-center justify-center gap-2 text-slate-500 text-xs uppercase tracking-widest">
+                    <i data-lucide="globe" class="w-4 h-4"></i> PESTEL & Macroeconomics
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Viewport -->
+        <main class="flex-1 h-full overflow-y-auto p-6 lg:p-12 relative z-10 scroll-smooth">
+            <div class="max-w-4xl mx-auto space-y-8 pb-20">
+                
+                <!-- Reference Card -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl dark:shadow-2xl transform transition-all duration-500 hover:border-indigo-300 dark:hover:border-indigo-500/30 group">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-widest rounded transition-colors duration-500">Module Ref</span>
+                                <h3 class="font-bold text-sm text-slate-700 dark:text-slate-300 uppercase tracking-widest transition-colors duration-500">Industry Structure and Competitive Analysis: Semiconductor Industry</h3>
+                            </div>
+                            <p class="text-lg font-serif text-slate-900 dark:text-white mb-3 transition-colors duration-500">The Macro-Architecture of Silicon: PESTEL Dynamics and Global Semiconductor Hegemony</p>
+                            <a href="https://lolopodcast.github.io/PESTEL-Industry-Analysis/" target="_blank" class="inline-flex items-center gap-2 text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors group-hover:underline">
+                                <i data-lucide="link" class="w-3 h-3"></i> https://lolopodcast.github.io/PESTEL-Industry-Analysis/
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-8 lg:p-12 shadow-xl dark:shadow-2xl">
+                    <div class="flex flex-col border-b border-slate-200 dark:border-white/10 pb-8 mb-8 transition-colors duration-500">
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-4">
+                            <h2 id="section-title" class="text-3xl lg:text-4xl font-serif font-semibold text-slate-900 dark:text-white leading-tight max-w-2xl transition-colors duration-500">
+                                <!-- Section title injected here -->
+                            </h2>
+                            
+                            <!-- Premium Embedded Audio Player interface -->
+                            <div class="flex items-center bg-white/80 dark:bg-slate-900/80 rounded-full p-1.5 border border-slate-200 dark:border-white/10 shadow-inner shrink-0 transition-colors duration-500">
+                                <button id="play-pause" class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all">
+                                    <i data-lucide="play" id="play-icon" class="w-4 h-4 fill-current"></i>
+                                </button>
+                                <button id="stop" class="flex items-center justify-center w-10 h-10 rounded-full text-slate-500 dark:text-slate-400 hover:text-pink-500 dark:hover:text-pink-400 transition-all mx-1">
+                                    <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+                                </button>
+                                <div class="flex items-center gap-2 pr-4 pl-2 border-l border-slate-200 dark:border-white/10 transition-colors duration-500">
+                                    <i data-lucide="mic" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
+                                    <span class="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest transition-colors duration-500">Audio</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a id="section-link" href="https://lolopodcast.github.io/PESTEL-Industry-Analysis/" target="_blank" class="inline-flex items-center gap-2 text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 font-medium transition-colors">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> https://lolopodcast.github.io/PESTEL-Industry-Analysis/
+                        </a>
+                    </div>
+                    
+                    <!-- Feature Image Container with Hover Animation -->
+                    <div class="mb-10 w-full h-80 overflow-hidden rounded-2xl relative group">
+                        <div class="absolute inset-0 bg-indigo-900/10 dark:bg-indigo-900/20 group-hover:bg-transparent transition-all duration-500 z-10"></div>
+                        <img id="section-image" src="" alt="Section visual" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105">
+                    </div>
+
+                    <!-- Clean Margin-Top (mt-8) spacing + Premium Typographic formatting -->
+                    <div id="section-body" class="mt-8 prose prose-slate dark:prose-invert prose-lg max-w-none text-slate-700 dark:text-slate-300 text-justify leading-relaxed transition-colors duration-500">
+                        <!-- Custom styled content injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const content = {
+            executive: { 
+                title: "I. Executive Interpretation: The Multidimensional Matrix of Silicon", 
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1000", 
+                body: "The interactive module Industry Structure and Competitive Analysis: Semiconductor Industry, guided by the PESTEL framework, elevates strategic analysis from mere market observation to multidimensional systems thinking. The module demonstrates that the semiconductor supply chain is not solely governed by technological merit or economic efficiency. Instead, it is constrained and accelerated by a complex matrix of Political embargoes, Economic capital expenditures, Sociocultural shifts, Technological breakthroughs, Environmental mandates, and Legal intellectual property battles. The profound insight is that in the modern era, a microchip is the physical embodiment of global macroeconomics; analyzing it requires understanding the entire spectrum of human structural organization." 
+            },
+            critical: { 
+                title: "II. Critical Reaction: The Dialectical Synthesis of Sovereign Control and Open Innovation", 
+                image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=1000", 
+                body: "The most intense intellectual friction within this PESTEL analysis lies at the intersection of the Political and Technological vectors. Traditionally, the borderless, open-source nature of technological innovation (the thesis) stands in direct conflict with state-sponsored protectionism, export controls, and sovereign security mandates (the anti-thesis).\n\nHowever, navigating the vanguard of the global economy requires a dialectical synthesis of these forces. True corporate strategy in the semiconductor space dictates that geopolitical compliance and legal foresight are no longer administrative afterthoughts—they are core engineering specifications. Designing a next-generation chip requires synthesizing the realities of international tariff structures and IP law directly into the hardware architecture. This synthesis reveals that ultimate market dominance is achieved not by fighting political constraints, but by architecting supply chains that are agile enough to turn those geopolitical fractures into competitive moats." 
+            },
+            empirical: { 
+                title: "III. Key Empirical Learnings", 
+                image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000", 
+                body: "Rigorous engagement with this PESTEL framework solidifies several advanced strategic competencies:\n\n**Political & Legal Weaponization:** The realization that global supply chains are actively weaponized; international export controls and IP litigation are utilized as primary tools to stifle competitors before manufacturing even begins.\n\n**The Economic-Technological Feedback Loop:** The staggering Capital Expenditure (CapEx) required for advanced node manufacturing naturally forces a technological oligopoly, where only the most financially resilient organizations can participate in next-generation innovation.\n\n**Environmental & Social Mandates:** The massive energy and water consumption of modern semiconductor fabs dictates that strict ESG (Environmental, Social, and Governance) compliance is now a fundamental requirement for securing institutional capital and maintaining operational licenses." 
+            },
+            conclusion: { 
+                title: "IV. Conclusion: The Algorithm of Global Power", 
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1000", 
+                body: "Ultimately, the PESTEL framework proves that the semiconductor industry does not exist in a vacuum; it operates at the absolute limit of these six intersecting vectors. As the world becomes entirely dependent on digital infrastructure, the organizations that will dictate the future are those led by architects who can look beyond the silicon wafer and master the macro-environmental forces shaping its production. Strategy must be holistic, evaluating technological roadmaps through the rigorous lens of political reality and environmental sustainability." 
+            },
+            strategic: { 
+                title: "V. Strategic Application: Academic Integration & Civic Leadership", 
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000", 
+                body: "Synthesizing this advanced PESTEL framework within the Business Administration and Information Technology Innovation and Application (BAITIA) curriculum provides immediate, high-level operational vectors. Operating academically from Puli, Nantou, physically grounds this continuous research at the very heart of the global semiconductor narrative. Taiwan represents the ultimate physical manifestation of this PESTEL matrix—a geographic node where profound technological capability intersects with immense geopolitical and economic weight.\n\nThis multi-dimensional analysis directly informs the architecture of the ongoing Master's thesis, \"The Influence of AI Disclosure on Brand Trust in Gen Z Short-Form Video Advertising: A Dual-Mediation Model of Persuasion Knowledge and Perceived Authenticity.\" The massive AI compute power necessary to generate these hyper-personalized marketing algorithms relies entirely on the Economic and Technological stability of these semiconductor foundries. Furthermore, the Sociocultural vector of PESTEL perfectly mirrors the behavioral dynamics of Gen Z. When these young consumers evaluate AI transparency, their persuasion knowledge acts as a defense mechanism against technological overreach. Understanding how macro-level social shifts dictate technological trust is essential for bridging the gap between backend silicon processing and frontend digital authenticity.\n\nMoreover, the rigorous risk assessment inherent in a PESTEL analysis scales seamlessly to localized civic and cooperative governance. Reflecting on the financial management workflows operationalized within the Zamboanga City Mayor's office and the DCCCO Multipurpose Cooperative, public and cooperative resources require the exact same multidimensional foresight. Whether managing a trillion-dollar global semiconductor supply chain or architecting transparent financial protocols for a localized municipality, the core principles of evaluating systemic risks remain identical. Moving forward into the international tech sector, the objective is to deploy this multidimensional mindset to navigate complex political and social landscapes, ensuring that technological integration remains economically viable, culturally respectful, and fundamentally transparent." 
+            }
+        };
+
+        const navConfig = [
+            { id: 'executive', label: 'Executive Interpretation', icon: 'layers' },
+            { id: 'critical', label: 'Critical Reaction', icon: 'git-merge' },
+            { id: 'empirical', label: 'Empirical Learnings', icon: 'bar-chart' },
+            { id: 'conclusion', label: 'Conclusion', icon: 'hexagon' },
+            { id: 'strategic', label: 'Strategic Application', icon: 'compass' }
+        ];
+
+        let activeSection = 'executive';
+        let isPaused = false;
+
+        const container = document.getElementById('nav-buttons');
+        
+        function render() {
+            container.innerHTML = '';
+            navConfig.forEach(item => {
+                const btn = document.createElement('button');
+                const isActive = activeSection === item.id;
+                
+                btn.className = `w-full flex items-center gap-4 px-5 py-4 rounded-xl transition-all duration-300 group relative overflow-hidden ${
+                    isActive 
+                    ? 'bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 shadow-[inset_0_0_20px_rgba(99,102,241,0.05)] dark:shadow-[inset_0_0_20px_rgba(99,102,241,0.1)]' 
+                    : 'bg-transparent border border-transparent hover:bg-slate-100 dark:hover:bg-white/5'
+                }`;
+                
+                const activeIndicator = isActive ? '<div class="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500 rounded-r-md"></div>' : '';
+                
+                btn.innerHTML = `
+                    ${activeIndicator}
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                        isActive ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400' : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300'
+                    }">
+                        <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-sm font-medium tracking-wide transition-colors ${
+                        isActive ? 'text-indigo-900 dark:text-white font-semibold' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'
+                    }">${item.label}</span>
+                `;
+                btn.onclick = () => { activeSection = item.id; render(); };
+                container.appendChild(btn);
+            });
+
+            const titleEl = document.getElementById('section-title');
+            titleEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                titleEl.innerText = content[activeSection].title;
+                document.getElementById('section-image').src = content[activeSection].image;
+                
+                // Formats and builds paragraphs, rendering markdown bolding tags safely
+                const formattedBody = content[activeSection].body.split('\n').map(p => {
+                    if(!p.trim()) return '';
+                    const parsedText = p.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 dark:text-white font-semibold">$1</strong>');
+                    return `<p class="mb-6">${parsedText}</p>`;
+                }).join('');
+                
+                document.getElementById('section-body').innerHTML = formattedBody;
+                
+                titleEl.style.opacity = 1;
+                titleEl.style.transition = 'opacity 0.5s ease';
+                lucide.createIcons();
+            }, 50);
+
+            // Cancel any ongoing speech when section changes
+            window.speechSynthesis.cancel();
+            updatePlayIcon(false);
+            isPaused = false;
+        }
+
+        function updatePlayIcon(isPlaying) {
+            const icon = document.getElementById('play-icon');
+            icon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+            lucide.createIcons();
+        }
+
+        document.getElementById('play-pause').onclick = () => {
+            if (speechSynthesis.speaking) {
+                if (isPaused) {
+                    speechSynthesis.resume();
+                    isPaused = false;
+                    updatePlayIcon(true);
+                } else {
+                    speechSynthesis.pause();
+                    isPaused = true;
+                    updatePlayIcon(false);
+                }
+            } else {
+                // Strip structural Markdown formatting bold symbols for spoken text readability
+                const plainText = content[activeSection].body.replace(/\*\*(.*?)\*\*/g, '$1');
+                const u = new SpeechSynthesisUtterance(plainText);
+                u.onend = () => { updatePlayIcon(false); isPaused = false; };
+                speechSynthesis.speak(u);
+                updatePlayIcon(true);
+                isPaused = false;
+            }
+        };
+
+        document.getElementById('stop').onclick = () => {
+            speechSynthesis.cancel();
+            updatePlayIcon(false);
+            isPaused = false;
+        };
+
+        // Theme switching preference state mapping
+        document.getElementById('theme-toggle').onclick = () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+        };
+        
+        render();
+    </script>
+</body>
+</html>
